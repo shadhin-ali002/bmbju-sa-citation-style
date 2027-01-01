@@ -41,9 +41,50 @@ https://raw.githubusercontent.com/shadhin-ali002/bmbju-sa-citation-style/main/BM
 
 Download `BMBJU_SA.csl`, then Settings → **Cite** → **+** and select the file.
 
-## Note on formatting
+## Bibliography paragraph formatting
 
-The style sets line spacing inside the CSL, but word processors apply their own
-paragraph formatting to the generated bibliography. Set the font, line spacing and
-paragraph spacing in your document **after** the final bibliography refresh —
-refreshing the bibliography resets them.
+A CSL style cannot set a word processor's paragraph indents — those belong to the
+document. Apply these to the generated bibliography in Microsoft Word:
+
+| Word dialog (Paragraph) | Value |
+|---|---|
+| Alignment | Justified |
+| Indentation — Left | 0" |
+| Indentation — Right | 0" |
+| Special | Hanging, **By 0.3"** |
+| Spacing — Before | 0 pt |
+| Spacing — After | **3 pt** |
+| Line spacing | Multiple, **1.15** |
+| Font | Times New Roman, 12 pt |
+
+The same settings through the Word object model, for scripting:
+
+```
+ParagraphFormat.Alignment        = 3        ' justified
+ParagraphFormat.LeftIndent       = 21.6     ' 0.3"
+ParagraphFormat.FirstLineIndent  = -21.6    ' hanging 0.3"
+ParagraphFormat.RightIndent      = 0
+ParagraphFormat.SpaceBefore      = 0
+ParagraphFormat.SpaceAfter       = 3
+ParagraphFormat.LineSpacingRule  = 5        ' wdLineSpaceMultiple
+ParagraphFormat.LineSpacing      = 13.8     ' 1.15 x 12 pt
+Font.Name = "Times New Roman" : Font.Size = 12
+```
+
+Note that Word's dialog shows a 0.3" hanging indent as **Left 0"** with **Special:
+Hanging, By 0.3"**, while the object model stores it as `LeftIndent = 21.6` and
+`FirstLineIndent = -21.6`. Both describe the same layout: the entry number sits at
+the margin and every line of the entry text aligns 0.3" in.
+
+```
+1.  Abramson, J., Adler, J., Dunger, J., Evans, R., Green, T., Pritzel, A., et al.
+    (2024). Accurate structure prediction of biomolecular interactions with
+    AlphaFold 3. Nature 630, 493-500.
+```
+
+## Re-applying after a refresh
+
+**Refreshing the bibliography resets all of the above.** Mendeley redraws the
+bibliography whenever the style changes or "Update Bibliography" is used, and the
+paragraph formatting reverts to its defaults. Apply the formatting **after** the
+final refresh, and check it again before submitting.
